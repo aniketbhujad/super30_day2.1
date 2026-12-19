@@ -1,3 +1,4 @@
+
 name: Java Calculator CI
 
 on:
@@ -20,8 +21,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+          cache: maven
 
-      - name: Compile and Test
-        run: |
-          javac Calculator.java
-          java Calculator
+      - name: Run Maven Tests
+        run: mvn clean test
